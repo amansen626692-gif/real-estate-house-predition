@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Compare Properties | EstateIQ{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <span class="eyebrow">02 / SIDE-BY-SIDE ANALYSIS</span>
+    <h1>Compare two <em>properties.</em></h1>
+    <p>Review two homes using the same criteria and see how their estimated values differ.</p>
+</section>
+<form method="post">
+    {% csrf_token %}
+    <div class="two-columns">
+        <div class="form-card compare-card">
+            <div class="form-intro"><div class="step-number">A</div><div><h3>Property one</h3><p>Enter the first home's details.</p></div></div>
+            <div class="fields-grid single-grid">{% include "house_fields.html" with form=form1 %}</div>
+        </div>
+        <div class="form-card compare-card">
+            <div class="form-intro"><div class="step-number">B</div><div><h3>Property two</h3><p>Enter the second home's details.</p></div></div>
+            <div class="fields-grid single-grid">{% include "house_fields.html" with form=form2 %}</div>
+        </div>
+    </div>
+    <div class="compare-submit"><span class="secure-note">Compare estimates using the same prediction model.</span><button type="submit" class="primary-button">Compare properties <span>→</span></button></div>
+</form>
+{% if price1 != None and price2 != None %}
+    <section class="comparison-results">
+        <span class="eyebrow">COMPARISON SUMMARY</span><h2>Estimated values</h2>
+        <div class="comparison-values">
+            <div><small>PROPERTY ONE</small><strong>₹ {{ price1|floatformat:"0g" }}</strong></div>
+            <div><small>PROPERTY TWO</small><strong>₹ {{ price2|floatformat:"0g" }}</strong></div>
+        </div>
+        <p class="difference-copy">{{ cheaper }} is estimated to be lower by <strong>₹ {{ difference|floatformat:"0g" }}</strong>.</p>
+    </section>
+{% endif %}
+{% endblock %}

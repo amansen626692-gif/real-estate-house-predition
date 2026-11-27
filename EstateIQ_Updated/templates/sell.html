@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Edit{% else %}Sell{% endif %} Property | EstateIQ{% endblock %}
+{% block content %}
+<section class="page-intro marketplace-intro"><span class="eyebrow">PROPERTY MARKETPLACE</span><h1>{% if editing %}Update your{% else %}List your{% endif %} <em>property.</em></h1><p>Share the details and photos buyers need to discover your property.</p></section>
+<div class="form-card marketplace-form-card">
+<form method="post" enctype="multipart/form-data">
+{% csrf_token %}
+{% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+<h2>Property information</h2>
+<div class="fields-grid marketplace-fields">
+{% for field in form %}<div class="field-wrap {% if field.name == 'description' or field.name == 'images' %}field-wide{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+</div>
+<div class="form-actions"><span class="secure-note">Your contact information will be visible to interested buyers.</span><button type="submit" class="primary-button">{% if editing %}Save changes{% else %}Publish property{% endif %} <span>→</span></button></div>
+</form></div>
+{% endblock %}

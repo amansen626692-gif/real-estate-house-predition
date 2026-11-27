@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Price Predictor | EstateIQ{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-line"></span> SMART PROPERTY ESTIMATES</span>
+        <h1>Find the value<br>behind <em>every address.</em></h1>
+        <p>Make more informed property decisions with a quick estimate based on your home's key details.</p>
+        <div class="hero-note"><span class="note-icon">✦</span> A clearer view of your property's potential</div>
+    </div>
+    <div class="hero-art" aria-label="Abstract architectural illustration">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-building building-back"></div>
+        <div class="art-building building-front"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="art-caption"><small>PROPERTY INSIGHTS</small><strong>Built around better decisions.</strong></div>
+    </div>
+</section>
+
+<section class="section-heading">
+    <div><span class="eyebrow">01 / PROPERTY DETAILS</span><h2>Estimate your home</h2></div>
+    <p>Enter a few details to get your estimated market value.</p>
+</section>
+
+<div class="form-card">
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-intro"><div class="step-number">01</div><div><h3>Tell us about the property</h3><p>Complete the fields below as accurately as possible.</p></div></div>
+        <div class="fields-grid">
+            {% include "house_fields.html" with form=form %}
+        </div>
+        <div class="form-actions"><span class="secure-note">✦ Your property details are used to generate an estimate.</span><button type="submit" class="primary-button">Predict price <span>→</span></button></div>
+    </form>
+</div>
+
+{% if result %}
+<section class="result-panel">
+    <div class="result-symbol">₹</div>
+    <div><span class="eyebrow">YOUR ESTIMATED PROPERTY VALUE</span><h2>₹ {{ result|floatformat:"0g" }}</h2><p>This is an estimated value based on the information provided.</p></div>
+    <div class="result-tag">Prediction ready</div>
+</section>
+{% endif %}
+{% endblock %}

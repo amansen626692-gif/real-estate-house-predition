@@ -1,0 +1,5 @@
+Django>=4.2,<6.0
+scikit-learn
+joblib
+pandas
+Pillow>=10.0

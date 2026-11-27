@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Prediction History | EstateIQ{% endblock %}
+{% block content %}
+<section class="page-intro history-intro">
+    <span class="eyebrow">03 / YOUR ACTIVITY</span>
+    <h1>Prediction <em>history.</em></h1>
+    <p>All your saved property estimates, together in one place.</p>
+</section>
+<div class="form-card history-card">
+    <div class="history-heading"><div><h2>Recent estimates</h2><p>Your previous property price predictions.</p></div><span class="count-pill">{{ items|length }} RECORDS</span></div>
+    {% if items %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Date</th><th>City</th><th>Area</th><th>Floor</th><th>Bathrooms</th><th>Balcony</th><th>Furnishing</th><th>Estimated price</th></tr></thead>
+            <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.created_at|date:"d M Y, H:i" }}</td><td>{{ item.location|title }}</td>
+                <td>{{ item.area|floatformat:"0g" }}</td><td>{{ item.floor }}</td>
+                <td>{{ item.bathrooms }}</td><td>{{ item.balcony }}</td><td>{{ item.furnishing }}</td>
+                <td class="price-cell">₹ {{ item.predicted_price|floatformat:"0g" }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state"><div class="empty-icon">⌂</div><h3>No predictions yet</h3><p>Your saved estimates will appear here after you predict a property price.</p><a class="text-link" href="{% url 'home' %}">Create your first estimate →</a></div>
+    {% endif %}
+</div>
+{% endblock %}

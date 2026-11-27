@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Create Account | EstateIQ{% endblock %}
+{% block content %}
+<div class="auth-layout">
+    <div class="auth-aside"><span class="eyebrow">GET STARTED</span><h1>Make your property research <em>smarter.</em></h1><p>Create an account to save estimates and compare homes whenever you need.</p><div class="auth-decoration">E<span>Q</span></div></div>
+    <div class="form-card auth-card">
+        <span class="eyebrow">JOIN ESTATEIQ</span><h2>Create account</h2><p class="auth-subtitle">A few details and you're ready to go.</p>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}{% if field.help_text %}<small class="help-text">{{ field.help_text|safe }}</small>{% endif %}</div>{% endfor %}
+            <button type="submit" class="primary-button full-button">Create my account <span>→</span></button>
+        </form>
+        <p class="auth-switch">Already registered? <a href="{% url 'login' %}">Login here</a></p>
+    </div>
+</div>
+{% endblock %}
